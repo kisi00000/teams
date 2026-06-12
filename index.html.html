@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ヒロアカUR 大会参加登録</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Black+Han+Sans&display=swap');
+
+  :root {
+    --green: #00C896;
+    --green-dark: #009e77;
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #2a3550;
+    --text: #e8edf5;
+    --muted: #7a8ba8;
+    --red: #ff4757;
+    --yellow: #ffd700;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* Hero Header */
+  .hero {
+    background: linear-gradient(135deg, #0a0e1a 0%, #0d1f3c 50%, #0a1628 100%);
+    border-bottom: 2px solid var(--green);
+    padding: 40px 20px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(0,200,150,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--green);
+    color: #000;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    padding: 4px 14px;
+    border-radius: 2px;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: clamp(28px, 7vw, 52px);
+    letter-spacing: 2px;
+    line-height: 1.1;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #fff 0%, var(--green) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+
+  /* Capacity bar */
+  .capacity-wrap {
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .capacity-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 6px;
+  }
+
+  .capacity-label span:first-child { color: var(--muted); }
+  .capacity-label span:last-child { color: var(--green); font-weight: 700; }
+
+  .capacity-bar {
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .capacity-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green), #00e5b0);
+    border-radius: 3px;
+    transition: width 0.6s ease;
+  }
+
+  /* Main */
+  .main {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 32px 16px 60px;
+  }
+
+  /* Status banner */
+  .status-banner {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--green);
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 28px;
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .status-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 8px var(--green);
+    flex-shrink: 0;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* Form card */
+  .form-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .card-header {
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 20px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-header svg { flex-shrink: 0; }
+
+  .card-body { padding: 24px 20px; }
+
+  /* Field */
+  .field { margin-bottom: 20px; }
+
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 7px;
+  }
+
+  label .req {
+    color: var(--green);
+    margin-left: 2px;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 15px;
+    padding: 11px 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+
+  input[type="text"]::placeholder { color: #3a4a60; }
+
+  input[type="text"]:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(0,200,150,0.12);
+  }
+
+  input[type="text"].error { border-color: var(--red); }
+
+  .field-hint {
+    font-size: 11px;
+    color: #3a4a60;
+    margin-top: 5px;
+  }
+
+  .field-error {
+    font-size: 11px;
+    color: var(--red);
+    margin-top: 5px;
+    display: none;
+  }
+
+  .field-error.show { display: block; }
+
+  /* Divider */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 24px 0;
+  }
+
+  /* Member rows */
+  .members-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .member-count-badge {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 2px 8px;
+    font-size: 11px;
+    color: var(--green);
+  }
+
+  .member-row {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 10px;
+    position: relative;
+  }
+
+  .member-row-header {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--green);
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  .member-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  @media (max-width: 500px) {
+    .member-fields { grid-template-columns: 1fr; }
+  }
+
+  .member-fields label {
+    font-size: 11px;
+    margin-bottom: 5px;
+  }
+
+  .member-fields input { font-size: 14px; padding: 9px 12px; }
+
+  /* Add/remove */
+  .add-member-btn {
+    width: 100%;
+    background: transparent;
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    color: var(--muted);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 13px;
+    padding: 11px;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 4px;
+  }
+
+  .add-member-btn:hover {
+    border-color: var(--green);
+    color: var(--green);
+    background: rgba(0,200,150,0.05);
+  }
+
+  .remove-btn {
+    position: absolute;
+    top: 10px; right: 10px;
+    background: transparent;
+    border: none;
+    color: #3a4a60;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    padding: 2px 6px;
+    border-radius: 4px;
+    transition: color 0.2s;
+  }
+
+  .remove-btn:hover { color: var(--red); }
+
+  /* Submit */
+  .submit-area { margin-top: 28px; }
+
+  .submit-btn {
+    width: 100%;
+    background: var(--green);
+    border: none;
+    border-radius: 8px;
+    color: #000;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    padding: 15px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+    text-transform: uppercase;
+  }
+
+  .submit-btn:hover {
+    background: var(--green-dark);
+    box-shadow: 0 4px 20px rgba(0,200,150,0.3);
+  }
+
+  .submit-btn:active { transform: scale(0.98); }
+  .submit-btn:disabled {
+    background: var(--border);
+    color: var(--muted);
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  /* Success */
+  .success-screen {
+    display: none;
+    text-align: center;
+    padding: 48px 20px;
+  }
+
+  .success-icon {
+    font-size: 56px;
+    margin-bottom: 16px;
+  }
+
+  .success-screen h2 {
+    font-size: 24px;
+    font-weight: 900;
+    margin-bottom: 10px;
+    color: var(--green);
+  }
+
+  .success-screen p {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 24px;
+    line-height: 1.6;
+  }
+
+  .reg-number {
+    display: inline-block;
+    background: var(--surface2);
+    border: 1px solid var(--green);
+    border-radius: 6px;
+    padding: 8px 20px;
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--green);
+    letter-spacing: 3px;
+    margin-bottom: 24px;
+  }
+
+  /* Full/closed */
+  .closed-banner {
+    display: none;
+    background: rgba(255,71,87,0.1);
+    border: 1px solid var(--red);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .closed-banner h3 { color: var(--red); font-size: 16px; margin-bottom: 6px; }
+  .closed-banner p { color: var(--muted); font-size: 13px; }
+
+  /* Entries table */
+  .entries-section {
+    margin-top: 40px;
+  }
+
+  .section-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .entries-count {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 2px 10px;
+    font-size: 12px;
+    color: var(--text);
+  }
+
+  .entries-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .entries-table th {
+    text-align: left;
+    padding: 10px 12px;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  .entries-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  .entries-table tr:last-child td { border-bottom: none; }
+
+  .entries-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .team-name-cell { font-weight: 700; color: var(--text); }
+
+  .member-list { color: var(--muted); font-size: 12px; line-height: 1.8; }
+
+  .x-handle { color: var(--green); }
+
+  .entry-num {
+    color: #3a4a60;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .empty-entries {
+    text-align: center;
+    padding: 32px;
+    color: #3a4a60;
+    font-size: 13px;
+  }
+
+  /* Admin toggle */
+  .admin-toggle {
+    text-align: center;
+    margin-top: 40px;
+  }
+
+  .admin-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: #3a4a60;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 12px;
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .admin-btn:hover { border-color: var(--muted); color: var(--muted); }
+
+  .admin-panel {
+    display: none;
+    margin-top: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+  }
+
+  .admin-panel.open { display: block; }
+
+  .admin-panel h3 { font-size: 13px; color: var(--green); margin-bottom: 14px; letter-spacing: 1px; }
+
+  .admin-row { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+
+  .admin-row label { text-transform: none; font-size: 13px; color: var(--text); letter-spacing: 0; margin: 0; white-space: nowrap; }
+
+  .admin-input {
+    width: 80px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 14px;
+    padding: 7px 10px;
+    outline: none;
+  }
+
+  .admin-input:focus { border-color: var(--green); }
+
+  .admin-save {
+    background: var(--green);
+    border: none;
+    border-radius: 6px;
+    color: #000;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 8px 16px;
+    cursor: pointer;
+  }
+
+  .admin-danger {
+    background: transparent;
+    border: 1px solid var(--red);
+    border-radius: 6px;
+    color: var(--red);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 12px;
+    padding: 8px 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .admin-danger:hover { background: rgba(255,71,87,0.1); }
+
+  .delete-entry-btn {
+    background: transparent;
+    border: none;
+    color: #3a4a60;
+    cursor: pointer;
+    font-size: 12px;
+    padding: 2px 6px;
+    transition: color 0.2s;
+  }
+  .delete-entry-btn:hover { color: var(--red); }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-badge">⚡ 大会参加登録</div>
+  <h1>ヒロアカUR<br>大会エントリー</h1>
+  <p class="hero-sub">チーム情報を入力して参加登録してください</p>
+  <div class="capacity-wrap">
+    <div class="capacity-label">
+      <span>参加枠の残り</span>
+      <span id="capacityText">— / —</span>
+    </div>
+    <div class="capacity-bar">
+      <div class="capacity-fill" id="capacityFill" style="width:0%"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Main -->
+<div class="main">
+
+  <div class="status-banner">
+    <div class="status-dot"></div>
+    <span id="statusText">受付中 — 今すぐ登録できます</span>
+  </div>
+
+  <!-- Closed banner -->
+  <div class="closed-banner" id="closedBanner">
+    <h3>🚫 定員に達しました</h3>
+    <p>大変申し訳ありませんが、現在の参加枠は満員です。<br>主催者のXアカウントをフォローして続報をお待ちください。</p>
+  </div>
+
+  <!-- Form card -->
+  <div class="form-card" id="formCard">
+    <div class="card-header">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
+      チーム情報
+    </div>
+    <div class="card-body">
+
+      <div class="field">
+        <label>チーム名 <span class="req">*</span></label>
+        <input type="text" id="teamName" placeholder="例：プルスウルトラ隊" maxlength="30">
+        <div class="field-error" id="teamNameError">チーム名を入力してください</div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="members-label">
+        メンバー情報
+        <span class="member-count-badge" id="memberBadge">1人</span>
+      </div>
+
+      <div id="membersContainer"></div>
+
+      <button class="add-member-btn" id="addMemberBtn" onclick="addMember()">＋ メンバーを追加</button>
+
+      <div class="submit-area">
+        <button class="submit-btn" id="submitBtn" onclick="submitForm()">参加登録する</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Success screen -->
+  <div class="success-screen" id="successScreen">
+    <div class="success-icon">🦸</div>
+    <h2>登録完了！</h2>
+    <p>エントリーを受け付けました。<br>大会当日までお待ちください。</p>
+    <div class="reg-number" id="regNumber">#0000</div>
+    <button class="submit-btn" style="max-width:200px;margin:0 auto;display:block;" onclick="resetForm()">別チームを登録</button>
+  </div>
+
+  <!-- Entries list -->
+  <div class="entries-section">
+    <div class="section-title">
+      参加チーム一覧
+      <span class="entries-count" id="entriesCount">0チーム</span>
+    </div>
+    <div class="form-card">
+      <div id="entriesTableWrap"></div>
+    </div>
+  </div>
+
+  <!-- Admin -->
+  <div class="admin-toggle">
+    <button class="admin-btn" onclick="toggleAdmin()">⚙ 主催者設定</button>
+  </div>
+  <div class="admin-panel" id="adminPanel">
+    <h3>⚙ 主催者設定</h3>
+    <div class="admin-row">
+      <label>定員（チーム数）</label>
+      <input type="number" class="admin-input" id="maxCapacity" min="1" max="999" value="32">
+      <button class="admin-save" onclick="saveSettings()">保存</button>
+    </div>
+    <div class="admin-row">
+      <button class="admin-danger" onclick="clearAllEntries()">全エントリーを削除</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // ---- State ----
+  let entries = JSON.parse(localStorage.getItem('huroaca_entries') || '[]');
+  let settings = JSON.parse(localStorage.getItem('huroaca_settings') || '{"maxCapacity":32}');
+  let memberCount = 1;
+
+  // ---- Init ----
+  document.getElementById('maxCapacity').value = settings.maxCapacity;
+  renderMemberRow(0);
+  renderEntries();
+  updateCapacity();
+
+  // ---- Member rows ----
+  function renderMemberRow(index) {
+    const container = document.getElementById('membersContainer');
+    const div = document.createElement('div');
+    div.className = 'member-row';
+    div.id = 'memberRow_' + index;
+    div.innerHTML = `
+      <div class="member-row-header">メンバー ${index + 1}</div>
+      ${index > 0 ? `<button class="remove-btn" onclick="removeMember(${index})" title="削除">✕</button>` : ''}
+      <div class="member-fields">
+        <div class="field" style="margin-bottom:0">
+          <label>名前 <span class="req">*</span></label>
+          <input type="text" id="name_${index}" placeholder="例：緑谷出久" maxlength="20">
+          <div class="field-error" id="nameError_${index}">名前を入力してください</div>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label>X (Twitter) ID <span class="req">*</span></label>
+          <input type="text" id="xid_${index}" placeholder="@handle" maxlength="30">
+          <div class="field-error" id="xidError_${index}">XのIDを入力してください</div>
+        </div>
+      </div>
+    `;
+    container.appendChild(div);
+    updateMemberBadge();
+  }
+
+  function addMember() {
+    if (memberCount >= 6) {
+      alert('メンバーは最大6人までです');
+      return;
+    }
+    renderMemberRow(memberCount);
+    memberCount++;
+    updateMemberBadge();
+  }
+
+  function removeMember(index) {
+    const row = document.getElementById('memberRow_' + index);
+    if (row) row.remove();
+    memberCount--;
+    // Re-index visually
+    const rows = document.querySelectorAll('.member-row');
+    rows.forEach((r, i) => {
+      r.querySelector('.member-row-header').textContent = 'メンバー ' + (i + 1);
+    });
+    updateMemberBadge();
+  }
+
+  function updateMemberBadge() {
+    const count = document.querySelectorAll('.member-row').length;
+    document.getElementById('memberBadge').textContent = count + '人';
+  }
+
+  // ---- Capacity ----
+  function updateCapacity() {
+    const max = settings.maxCapacity;
+    const current = entries.length;
+    const remaining = max - current;
+    const pct = Math.min((current / max) * 100, 100);
+
+    document.getElementById('capacityText').textContent = current + ' / ' + max;
+    document.getElementById('capacityFill').style.width = pct + '%';
+
+    const isFull = current >= max;
+    document.getElementById('closedBanner').style.display = isFull ? 'block' : 'none';
+    document.getElementById('formCard').style.display = isFull ? 'none' : 'block';
+    document.getElementById('statusText').textContent = isFull
+      ? '締め切り — 定員に達しました'
+      : `受付中 — 残り ${remaining} チーム`;
+
+    document.getElementById('capacityFill').style.background = pct > 80
+      ? 'linear-gradient(90deg, #ffd700, #ff8c00)'
+      : 'linear-gradient(90deg, #00C896, #00e5b0)';
+  }
+
+  // ---- Submit ----
+  function submitForm() {
+    if (entries.length >= settings.maxCapacity) {
+      alert('定員に達しています');
+      return;
+    }
+
+    let valid = true;
+
+    // Team name
+    const teamName = document.getElementById('teamName').value.trim();
+    const teamErr = document.getElementById('teamNameError');
+    if (!teamName) {
+      teamErr.classList.add('show');
+      document.getElementById('teamName').classList.add('error');
+      valid = false;
+    } else {
+      teamErr.classList.remove('show');
+      document.getElementById('teamName').classList.remove('error');
+    }
+
+    // Members
+    const rows = document.querySelectorAll('.member-row');
+    const members = [];
+    rows.forEach((row, i) => {
+      const nameInput = document.getElementById('name_' + i) || row.querySelector('input[id^="name_"]');
+      const xidInput = document.getElementById('xid_' + i) || row.querySelector('input[id^="xid_"]');
+      if (!nameInput || !xidInput) return;
+
+      const nameVal = nameInput.value.trim();
+      const xidVal = xidInput.value.trim();
+
+      const nameErr = row.querySelector('[id^="nameError_"]');
+      const xidErr = row.querySelector('[id^="xidError_"]');
+
+      if (!nameVal) {
+        if (nameErr) nameErr.classList.add('show');
+        nameInput.classList.add('error');
+        valid = false;
+      } else {
+        if (nameErr) nameErr.classList.remove('show');
+        nameInput.classList.remove('error');
+      }
+
+      if (!xidVal) {
+        if (xidErr) xidErr.classList.add('show');
+        xidInput.classList.add('error');
+        valid = false;
+      } else {
+        if (xidErr) xidErr.classList.remove('show');
+        xidInput.classList.remove('error');
+      }
+
+      if (nameVal && xidVal) {
+        members.push({ name: nameVal, xid: xidVal.startsWith('@') ? xidVal : '@' + xidVal });
+      }
+    });
+
+    if (!valid || members.length === 0) return;
+
+    const entry = {
+      id: entries.length + 1,
+      teamName,
+      members,
+      registeredAt: new Date().toLocaleString('ja-JP')
+    };
+
+    entries.push(entry);
+    localStorage.setItem('huroaca_entries', JSON.stringify(entries));
+
+    // Show success
+    document.getElementById('formCard').style.display = 'none';
+    document.getElementById('successScreen').style.display = 'block';
+    document.getElementById('regNumber').textContent = '#' + String(entry.id).padStart(4, '0');
+
+    renderEntries();
+    updateCapacity();
+  }
+
+  // ---- Reset ----
+  function resetForm() {
+    document.getElementById('successScreen').style.display = 'none';
+    document.getElementById('teamName').value = '';
+    document.getElementById('membersContainer').innerHTML = '';
+    memberCount = 1;
+    renderMemberRow(0);
+    updateCapacity();
+  }
+
+  // ---- Render entries ----
+  function renderEntries() {
+    const wrap = document.getElementById('entriesTableWrap');
+    document.getElementById('entriesCount').textContent = entries.length + 'チーム';
+
+    if (entries.length === 0) {
+      wrap.innerHTML = '<div class="empty-entries">まだ登録はありません</div>';
+      return;
+    }
+
+    let html = `<table class="entries-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>チーム名</th>
+          <th>メンバー</th>
+          <th>登録日時</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>`;
+
+    entries.forEach((e) => {
+      const memberLines = e.members.map(m =>
+        `${m.name} <span class="x-handle">${m.xid}</span>`
+      ).join('<br>');
+      html += `<tr>
+        <td class="entry-num">#${String(e.id).padStart(4,'0')}</td>
+        <td class="team-name-cell">${escapeHtml(e.teamName)}</td>
+        <td class="member-list">${memberLines}</td>
+        <td style="color:var(--muted);font-size:11px;white-space:nowrap">${e.registeredAt}</td>
+        <td><button class="delete-entry-btn" onclick="deleteEntry(${e.id})" title="削除">✕</button></td>
+      </tr>`;
+    });
+
+    html += '</tbody></table>';
+    wrap.innerHTML = html;
+  }
+
+  function deleteEntry(id) {
+    if (!confirm('このエントリーを削除しますか？')) return;
+    entries = entries.filter(e => e.id !== id);
+    localStorage.setItem('huroaca_entries', JSON.stringify(entries));
+    renderEntries();
+    updateCapacity();
+  }
+
+  // ---- Admin ----
+  function toggleAdmin() {
+    document.getElementById('adminPanel').classList.toggle('open');
+  }
+
+  function saveSettings() {
+    const val = parseInt(document.getElementById('maxCapacity').value);
+    if (!val || val < 1) { alert('1以上の数を入力してください'); return; }
+    settings.maxCapacity = val;
+    localStorage.setItem('huroaca_settings', JSON.stringify(settings));
+    updateCapacity();
+    alert('設定を保存しました');
+  }
+
+  function clearAllEntries() {
+    if (!confirm('全エントリーを削除しますか？この操作は取り消せません。')) return;
+    entries = [];
+    localStorage.setItem('huroaca_entries', JSON.stringify(entries));
+    renderEntries();
+    updateCapacity();
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+</script>
+</body>
+</html>
